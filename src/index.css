@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-slate-950 text-slate-100;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-slate-900 border border-slate-800/80 rounded-xl p-5;
+  }
+
+  .input-base {
+    @apply w-full bg-slate-800/60 border border-slate-700/60 rounded-lg px-3 py-2 text-sm text-slate-100
+           placeholder-slate-600 focus:outline-none focus:border-green-500/60 focus:ring-1 focus:ring-green-500/30
+           transition-colors font-mono;
+  }
+
+  .label {
+    @apply block text-[10px] font-mono font-bold text-slate-500 mb-1.5 tracking-widest uppercase;
+  }
+
+  /* Primary CTA — minimal, thin */
+  .btn-primary {
+    @apply bg-green-500 hover:bg-green-400 text-slate-950 font-mono font-bold
+           px-4 py-1.5 rounded text-xs tracking-widest uppercase
+           transition-colors focus:outline-none focus:ring-2 focus:ring-green-500/40
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply text-slate-500 hover:text-slate-200 hover:bg-slate-800/60 px-3 py-1.5 rounded text-xs
+           font-mono tracking-wider uppercase transition-colors focus:outline-none;
+  }
+
+  .btn-danger {
+    @apply text-slate-600 hover:text-rose-400 hover:bg-rose-900/20 p-1.5 rounded transition-colors;
+  }
+
+  .tag-deposit {
+    @apply text-emerald-400 bg-emerald-900/20 px-1.5 py-0.5 rounded text-[10px] font-mono tracking-wider uppercase;
+  }
+
+  .tag-withdrawal {
+    @apply text-rose-400 bg-rose-900/20 px-1.5 py-0.5 rounded text-[10px] font-mono tracking-wider uppercase;
+  }
+
+  .tag-goal {
+    @apply text-amber-400 bg-amber-900/20 px-1.5 py-0.5 rounded text-[10px] font-mono tracking-wider uppercase;
+  }
+
+  .section-label {
+    @apply text-[10px] font-mono font-bold tracking-widest uppercase;
+  }
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { @apply bg-slate-950; }
+::-webkit-scrollbar-thumb { @apply bg-slate-800 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-slate-700; }
